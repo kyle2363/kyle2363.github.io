@@ -1,66 +1,106 @@
+# Projects shown on the home page, in order.
+# `layout` picks how a featured project is drawn: feature (big dark card), grid (cards for each part), split (image beside text).
+# `flip: true` on a split project puts the image on the right.
+# Entries without `featured: true` go in the "Smaller projects" cards.
+# Optional fields: image, image_alt, caption, parts, links. Leave them out if you don't have them.
+
 - slug: radio
+  featured: true
   title: Radio
-  category: Full-stack / Music recommendation
-  summary: A local-first desktop radio app that builds personalized queues for a 3,000-track music library, with recommendation retrieval under 30 ms.
-  implementation: An Electron and React application connects to a FastAPI backend, with SQLite and ChromaDB supporting library data, listening history, and vector retrieval. An LLM and TTS DJ persona generate contextual spoken segments.
-  contribution: Designed the product and interface, and built the recommendation pipeline and backend. Frontend implementation was AI-assisted.
-  status: Refining onboarding and first-time setup.
-  stack: [Python, FastAPI, React, ChromaDB, Electron]
-  repo_url: https://github.com/kyle2363/radio
-  demo_url: ""
-  image: ""
-  image_alt: ""
-  figure_label: System note / Recommendation pipeline
-  flow: [Listening history & preferences, Vector search for candidate songs, LLM reranking, Playback & listener feedback]
-  figure_note: Feedback feeds back into the next selection.
-  caption: "Radio / From a local library to a personalized queue."
+  tagline: A music player that learns my taste from my own MP3s. It runs on desktop and Android.
+  image: /assets/images/radio-demo.png
+  image_alt: The Radio browser demo, showing the current track, mood buttons, and an up-next queue with three picks.
+  image_width: 1280
+  image_height: 800
+  caption: The browser demo. It uses made-up tracks and synthesized audio so it can run without my library.
+  layout: feature
+  intro: Radio turns a folder of MP3s into a station. You pick a mood or a starting song and it keeps choosing what plays next, adjusting as you like, skip, or replay things. It started as a desktop app for my library of about 3,000 songs and it's the project I've put the most time into.
+  sections:
+    - heading: Desktop
+      text: A FastAPI backend analyzes each song and stores text and audio embeddings in ChromaDB. Choosing the next song is a vector search for candidates, which takes under 30 ms on my library, followed by an LLM that reranks them against the current mood and what I've been listening to. An optional DJ voice talks between songs. The interface is React running in Electron.
+    - heading: Android
+      text: The newest part, written in Kotlin and Jetpack Compose. It plays the music stored on the phone and has its own recommender that runs fully offline, so it works without the desktop. If you pair the two, they match up their catalogs and sync what you've liked and disliked.
+    - heading: My part
+      text: I designed the app and wrote the recommendation pipeline and backend. The desktop frontend was built with AI assistance.
+  stack: [Python, FastAPI, ChromaDB, SQLite, React, Electron, Kotlin, Jetpack Compose]
+  links:
+    - label: Try the demo
+      url: https://kyle2363.github.io/radio/
+    - label: Code
+      url: https://github.com/kyle2363/radio
 
-- slug: breakout
-  title: Breakout DQN
-  category: Machine learning / Reinforcement learning
-  summary: A Breakout-style game and a deep Q-learning agent that learns from pixels rather than a hand-written paddle controller.
-  implementation: A convolutional network estimates action values from stacked frames. Experience replay and a target network support the training loop, with checkpoints for watching the agent play.
-  contribution: Implemented the game environment, agent, and training pipeline in Python and PyTorch.
-  stack: [Python, PyTorch, NumPy, Pygame]
-  repo_url: ""
-  demo_url: ""
-  image: ""
-  image_alt: ""
-  figure_label: System note / Agent training loop
-  flow: [Stacked game frames, CNN estimates action values, Agent chooses a paddle action, Reward & transition stored in replay]
-  figure_note: Learn from sampled experience, then repeat.
-  caption: "Breakout / Connecting visual observations to actions."
-
-- slug: music-guess
-  title: Music Guess Game
-  category: Full-stack / Interactive application
-  summary: A guessing game built around a local music collection. Identify a song from short audio snippets, with longer clips available as the round progresses.
-  implementation: An Express API scans song metadata, handles rounds, and streams audio. A React frontend supports searching for guesses and revealing the answer.
-  contribution: Built the game interface and backend, including music-library scanning, search, and round handling.
-  stack: [JavaScript, React, Express, Vite]
-  repo_url: ""
-  demo_url: ""
-  image: ""
-  image_alt: ""
-  figure_label: System note / One round
-  flow: [Scan the local music library, Listen to a short snippet, Search & submit a guess, Reveal the song & score]
-  figure_note: A small application built around music discovery.
-  caption: "Music Guess Game / How quickly can you name that song?"
+- slug: systems
+  featured: true
+  title: Systems projects
+  layout: grid
+  tagline: Five C and C++ projects from Brown's computer systems course.
+  paragraphs:
+    - These are from CSCI 0300, Fundamentals of Computer Systems, which I took in spring 2026. Each one starts from the course's starter code and tests. The parts described here are what I implemented.
+  parts:
+    - name: Key-value store
+      lang: C++
+      url: https://github.com/kyle2363/system_projects/tree/main/kvstore
+      text: A concurrent store with 60 hash buckets, each behind its own reader/writer lock. Operations on several keys take their bucket locks in sorted order, so two batches can't deadlock each other. A sharded client on top asks a controller which server owns each key and routes requests there.
+    - name: Cached file I/O
+      lang: C
+      url: https://github.com/kyle2363/system_projects/tree/main/fileio
+      text: A C wrapper around file descriptors with a block-aligned cache. It keeps its own logical position separate from the OS file offset, so a seek doesn't cost a system call until the cache actually misses.
+    - name: Debugging allocator
+      lang: C++
+      url: https://github.com/kyle2363/system_projects/tree/main/dmalloc
+      text: A malloc wrapper that catches double frees, invalid frees, and writes past the end of a block, and reports leaks with the file and line that made the allocation.
+    - name: WeensyOS
+      lang: C++
+      url: https://github.com/kyle2363/system_projects/tree/main/weensyos
+      text: Virtual memory for a small x86-64 teaching kernel, including per-process page tables, memory isolation, fork, and exit.
+    - name: Snake
+      lang: C
+      url: https://github.com/kyle2363/system_projects/tree/main/snake
+      text: Terminal Snake in C, with the snake stored as linked lists.
+  after: The allocator, file I/O, key-value store, and Snake all pass their course test suites.
+  stack: [C, C++20, Make, QEMU]
+  links:
+    - label: Code
+      url: https://github.com/kyle2363/system_projects
 
 - slug: image-approximation
-  title: Adaptive Image Approximation
-  category: Algorithms / Image processing
-  summary: An adaptive image approximation that replaces regions with average colors, refining the regions with the most error until a target mean absolute error is reached. It creates a visual approximation, not a smaller encoded file.
-  implementation: A priority queue selects high-error regions for recursive subdivision. NumPy calculates region colors and normalized mean absolute error; a Python CLI loads and saves images.
-  contribution: Implemented the approximation algorithm, command-line workflow, test suite, and benchmark for runtime and measured image error.
-  stack: [Python, NumPy, Pillow, unittest]
-  repo_url: https://github.com/kyle2363/image_compressor
-  demo_url: ""
+  featured: true
+  title: Adaptive image approximation
+  layout: split
+  tagline: Redraws an image as flat blocks of color, with smaller blocks where there's more detail.
   image: /assets/images/image-approximation.webp
   image_alt: Side-by-side sunset city image and its adaptive average-color approximation.
   image_width: 1200
   image_height: 760
-  figure_label: ""
-  flow: []
-  figure_note: ""
-  caption: "Input and approximation / Target normalized MAE 0.04; measured error 0.0400."
+  caption: Original on the left, approximation on the right, at a target mean absolute error of 0.04.
+  paragraphs:
+    - It starts by replacing the whole image with its average color, then keeps splitting whichever region is the most wrong until the image is within a target error. A priority queue picks the next region to split, and NumPy does the color and error math. The result is a stylized version of the image, not a smaller file.
+    - It has a command-line interface, a test suite, and a benchmark that reports runtime and measured error.
+  stack: [Python, NumPy, Pillow]
+  links:
+    - label: Code
+      url: https://github.com/kyle2363/image_compressor
+
+- slug: breakout
+  featured: true
+  title: Breakout DQN
+  layout: split
+  flip: true
+  tagline: A reinforcement learning agent that learns Breakout from the screen pixels.
+  image: /assets/images/breakout-checkpoints.gif
+  image_alt: Two Breakout games side by side. The agent after 250 episodes loses the ball early, while the agent after 3,500 episodes keeps clearing bricks.
+  image_width: 712
+  image_height: 536
+  caption: The same agent after 250 and 3,500 episodes of training, with the same random seed and exploration turned off.
+  paragraphs:
+    - I wrote a small Breakout game in Pygame and trained a deep Q-network to play it. The agent never sees the ball or paddle coordinates. It gets four stacked 84×84 grayscale frames, and a three-layer convolutional network turns them into a value for each move, which is stay, left, or right.
+    - Training uses experience replay and a separate target network. After 3,500 episodes the agent averaged about 28 bricks per episode over its last 100. That's from one run on my own simplified game, so it isn't comparable to Atari Breakout scores.
+  stack: [Python, PyTorch, Pygame]
+  links:
+    - label: Code
+      url: https://github.com/kyle2363/breakout_dqn
+
+- slug: music-guess
+  title: Music guess game
+  text: A name-that-song game for my own music library. It plays a short snippet, you search for the song, and longer clips unlock as the round goes on. React frontend, with an Express backend that scans the library and streams the audio.
+  stack: [JavaScript, React, Express]

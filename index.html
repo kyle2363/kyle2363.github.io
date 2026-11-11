@@ -1,80 +1,178 @@
 ---
 layout: default
-title: Kyle Huang — Software & Machine Learning
-description: Computer science student at Brown University, building software and exploring machine learning. Selected projects, experience, and contact.
+title: Kyle Huang
+description: Kyle Huang is a computer science student at Brown University. Projects include Radio, a music player with its own recommender, and systems programming work in C and C++.
 ---
 
-<section class="intro" id="home" aria-labelledby="intro-title">
-  <div class="intro-meta"><span>Computer science · Brown University</span><span>Providence, RI</span></div>
-  <p class="eyebrow">Kyle Huang / Selected work</p>
-  <h1 id="intro-title">Software, experiments,<br>and a little <em>curiosity.</em></h1>
-  <p class="intro-copy">I'm Kyle, a computer science student at Brown. I build applications and explore machine learning, from a radio that learns my taste to an agent learning to play Breakout.</p>
-  <div class="intro-bottom">
-    <p class="availability">Interested in software engineering &amp; ML internships</p>
-    <a class="text-link" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top">Kyle Huang</a>
+  <div class="top-links">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
   </div>
-</section>
+</nav>
 
-<section id="projects" aria-labelledby="projects-title">
-  <div class="section-heading"><p class="eyebrow">01 / Selected projects</p><h2 id="projects-title">A few things I've built.</h2><p>Personal projects, with a look at what's happening under the hood.</p></div>
-  {% for project in site.data.projects %}
-  <article class="project" aria-labelledby="project-{{ project.slug }}">
-    <div class="project-copy">
-      <p class="project-category">{{ project.category }}</p>
-      <h3 id="project-{{ project.slug }}">{{ project.title }}</h3>
-      <p class="project-summary">{{ project.summary }}</p>
-      <dl class="project-notes">
-        <div><dt>Under the hood</dt><dd>{{ project.implementation }}</dd></div>
-        <div><dt>My contribution</dt><dd>{{ project.contribution }}</dd></div>
-        {% if project.status %}<div><dt>Current work</dt><dd>{{ project.status }}</dd></div>{% endif %}
-      </dl>
-      <ul class="stack" aria-label="Technologies">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
-      <div class="project-links">
-        {% if project.repo_url and project.repo_url != empty %}<a class="text-link" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">View {{ project.title }} source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
-        {% if project.demo_url and project.demo_url != empty %}<a class="text-link" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Try {{ project.title }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
-      </div>
+<header class="hero" id="top">
+  <div class="hero-main">
+    <p class="kicker">Computer science at Brown, class of 2029</p>
+    <h1>Kyle <span>Huang</span></h1>
+    <p class="lead">Most of what's on this page is software I built because I wanted to use it. Lately that has mostly been <a href="#radio">Radio</a>, a music player that learns my taste from my own MP3 library and now runs on my phone too.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="mailto:{{ site.email }}">Email me</a>
+      <a class="btn" href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+    </p>
+  </div>
+  <dl class="now">
+    <div><dt>Building</dt><dd>Radio's Android app</dd></div>
+    <div><dt>Studying</dt><dd>Computer science at Brown University</dd></div>
+    <div><dt>Looking for</dt><dd>Software engineering and machine learning internships</dd></div>
+    <div><dt>Based in</dt><dd>Providence, RI</dd></div>
+  </dl>
+</header>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  {% for project in site.data.projects %}{% if project.featured %}
+
+  {% if project.layout == "feature" %}
+  <article class="feature" id="{{ project.slug }}">
+    <div class="feature-text">
+      <p class="feature-label">Main project</p>
+      <h3>{{ project.title }}</h3>
+      <p class="feature-tagline">{{ project.tagline }}</p>
+      <p>{{ project.intro }}</p>
+      <p class="actions">
+        {% for link in project.links %}<a class="btn {% if forloop.first %}btn-teal{% else %}btn-onDark{% endif %}" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+      </p>
     </div>
-    <figure class="project-figure">
-      {% if project.image and project.image != empty %}
-      <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" loading="lazy" width="{{ project.image_width | default: 960 }}" height="{{ project.image_height | default: 640 }}">
-      {% else %}
-      <div class="system-note" aria-label="{{ project.title }} system overview">
-        <p class="note-label">{{ project.figure_label }}</p>
-        <ol class="system-flow">{% for step in project.flow %}<li><span class="flow-index" aria-hidden="true">0{{ forloop.index }}</span><span>{{ step }}</span></li>{% endfor %}</ol>
-        <p class="note-footer">{{ project.figure_note }}</p>
-      </div>
-      {% endif %}
+    <figure class="feature-shot">
+      <a href="{{ project.links[0].url }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" width="{{ project.image_width }}" height="{{ project.image_height }}"></a>
       <figcaption>{{ project.caption }}</figcaption>
     </figure>
-  </article>
-  {% endfor %}
-</section>
-
-<section class="about-section" id="about" aria-labelledby="about-title">
-  <div class="section-heading"><p class="eyebrow">02 / A bit about me</p><h2 id="about-title">Learning by making.</h2></div>
-  <div class="about-grid">
-    <div class="about-copy">
-      <p>I'm studying computer science at Brown University, with an interest in both software engineering and machine learning. I like projects where I can work on the whole system: the model or backend, the interface, and the details that connect them.</p>
-      <p>My projects have taken me from reinforcement learning in PyTorch to building applications around my own music library. I work across Python, Java, C/C++, Kotlin, and TypeScript, and enjoy connecting backend systems to useful interfaces.</p>
-      <p>Outside of programming, I enjoy hiking, gaming, and making short documentaries and videos. Usually with a boba tea nearby.</p>
+    <div class="feature-cols">
+      {% for s in project.sections %}
+      <div><h4>{{ s.heading }}</h4><p>{{ s.text }}</p></div>
+      {% endfor %}
     </div>
-    <aside class="toolbox" aria-label="Tools I work with"><h3>Tools I work with</h3><dl><div><dt>Languages</dt><dd>Python, Java, C, C++, Kotlin, TypeScript, SQL</dd></div><div><dt>ML &amp; data</dt><dd>PyTorch, Stable Diffusion, ChromaDB, NumPy, Pandas, Matplotlib</dd></div><div><dt>Applications &amp; tools</dt><dd>React, FastAPI, Docker, SQLite, pytest, GitHub, OpenAI API</dd></div><div><dt>Systems</dt><dd>Windows, Unix</dd></div></dl></aside>
+    <ul class="chips chips-onDark">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
+  </article>
+
+  {% elsif project.layout == "grid" %}
+  <article class="block" id="{{ project.slug }}">
+    <div class="block-head">
+      <div>
+        <h3>{{ project.title }}</h3>
+        <p class="tagline">{{ project.tagline }}</p>
+      </div>
+      {% for link in project.links %}<a class="btn" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+    </div>
+    {% for paragraph in project.paragraphs %}<p class="block-intro">{{ paragraph }}</p>{% endfor %}
+    <div class="card-grid">
+      {% for part in project.parts %}
+      <a class="card" href="{{ part.url }}">
+        <span class="card-lang">{{ part.lang }}</span>
+        <h4>{{ part.name }}</h4>
+        <p>{{ part.text }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% if project.after %}<p class="note">{{ project.after }}</p>{% endif %}
+  </article>
+
+  {% else %}
+  <article class="block split{% if project.flip %} split-flip{% endif %}" id="{{ project.slug }}">
+    <figure>
+      <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" loading="lazy" width="{{ project.image_width }}" height="{{ project.image_height }}">
+      {% if project.caption %}<figcaption>{{ project.caption }}</figcaption>{% endif %}
+    </figure>
+    <div>
+      <h3>{{ project.title }}</h3>
+      <p class="tagline">{{ project.tagline }}</p>
+      {% for paragraph in project.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      <ul class="chips">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
+      <p class="actions">{% for link in project.links %}<a class="btn" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
+    </div>
+  </article>
+  {% endif %}
+
+  {% endif %}{% endfor %}
+
+  <div class="block">
+    <h3>Also built</h3>
+    <div class="card-grid card-grid-two">
+      {% for project in site.data.projects %}{% unless project.featured %}
+      <div class="card" id="{{ project.slug }}">
+        <h4>{{ project.title }}</h4>
+        <p>{{ project.text }}</p>
+        <ul class="chips">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      {% endunless %}{% endfor %}
+    </div>
   </div>
 </section>
 
-<section id="experience" aria-labelledby="experience-title">
-  <div class="section-heading"><p class="eyebrow">03 / Background</p><h2 id="experience-title">Where I've learned.</h2></div>
-  <div class="experience-entry"><p class="entry-date">2025 — May 2029 <span>(expected)</span></p><div><h3>Bachelor of Science, Computer Science</h3><p class="entry-org">Brown University · Providence, RI</p><p>GPA: 4.0. Selected coursework: Computer Systems, Software Engineering, Data Structures and Algorithms, Discrete Structures and Probability, and Artificial Intelligence.</p></div></div>
-  <div class="experience-entry"><p class="entry-date">Sep 2026 — Present</p><div><h3>Fellow</h3><p class="entry-org">The Braven Accelerator · Providence, RI</p><p>Completing a 14-week leadership and professional-development program, including a structured career roadmap and work in communication, teamwork, and problem-solving.</p></div></div>
-  <div class="experience-entry"><p class="entry-date">Jun 2024 — Aug 2026</p><div><h3>Lead MIT Zero Robotics Instructor</h3><p class="entry-org">Mystic Valley YMCA · Malden, MA</p><p>Designed a two-month curriculum and hands-on activities teaching C and block programming to 20–30 students each summer. 95% of students completed the program; mentored students in a competitive robotics program whose team placed first in the state.</p></div></div>
-  <div class="experience-entry"><p class="entry-date">Jul 2023 — Aug 2024</p><div><h3>Video Producer / Photographer</h3><p class="entry-org">Malden Video Production Team · Malden, MA</p><p>Produced five documentaries and advertisements by filming, interviewing local officials, and editing in Final Cut Pro. Used machine-learning noise reduction to improve audio captured in challenging environments.</p></div></div>
-  <div class="experience-entry"><p class="entry-date">Sep 2025 — Present</p><div><h3>Volunteer</h3><p class="entry-org">Brown University Robotics Club · Providence, RI</p><p>Volunteer with the Brown University Robotics Club.</p></div></div>
-  <div class="experience-entry"><p class="entry-date">Sep 2021 — Present</p><div><h3>Community Volunteer</h3><p class="entry-org">Greater Boston Area</p><p>Collaborated with local organizations on more than 10 community events in Malden and Boston, serving approximately 50–100 attendees.</p></div></div>
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="entry">
+    <p class="entry-date">2025 to May 2029</p>
+    <div>
+      <h3>Brown University</h3>
+      <p>B.S. in Computer Science, 4.0 GPA. Courses so far include Computer Systems, Software Engineering, Data Structures and Algorithms, Discrete Structures and Probability, and Artificial Intelligence. I also volunteer with the Brown University Robotics Club.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <p class="entry-date">Sep 2026 to now</p>
+    <div>
+      <h3>Fellow <span>The Braven Accelerator</span></h3>
+      <p>A 14-week leadership and career program in Providence, with work on communication, teamwork, and problem-solving.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <p class="entry-date">Jun 2024 to Aug 2026</p>
+    <div>
+      <h3>Lead MIT Zero Robotics Instructor <span>Mystic Valley YMCA</span></h3>
+      <p>I wrote a two-month curriculum and taught C and block programming to 20 to 30 students each summer in Malden, MA. 95% of students finished the program, and the competition team I mentored placed first in the state.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <p class="entry-date">Jul 2023 to Aug 2024</p>
+    <div>
+      <h3>Video Producer and Photographer <span>Malden Video Production Team</span></h3>
+      <p>I filmed, interviewed local officials for, and edited five documentaries and advertisements in Final Cut Pro, and used machine-learning noise reduction to rescue audio recorded in rough conditions.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <p class="entry-date">Sep 2021 to now</p>
+    <div>
+      <h3>Community volunteer <span>Greater Boston</span></h3>
+      <p>I've worked with local organizations on more than 10 community events in Malden and Boston, each with roughly 50 to 100 people attending.</p>
+    </div>
+  </div>
 </section>
 
-<section class="contact-section" id="contact" aria-labelledby="contact-title">
-  <p class="eyebrow">04 / Get in touch</p><h2 id="contact-title">Have something in mind?</h2>
-  <p>I'm interested in software engineering and ML internships, and always happy to talk about a project.</p>
-  <a class="email-link" href="mailto:{{ site.email }}">{{ site.email }} <span aria-hidden="true">↗</span></a>
-  <div class="social-links"><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I like working on a whole project myself, from the model or backend through to the interface. Most of my projects start from something I want for my own use, and a lot of them involve music.</p>
+      <p>Outside of programming I hike, play games, and make short documentaries and videos, usually with a boba tea nearby.</p>
+      <p>The best way to reach me is email, at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </div>
+    <div class="skills">
+      <h3>Languages</h3>
+      <ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>Kotlin</li><li>TypeScript</li><li>Java</li><li>SQL</li></ul>
+      <h3>ML and data</h3>
+      <ul class="chips"><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>ChromaDB</li><li>Stable Diffusion</li></ul>
+      <h3>Apps and tools</h3>
+      <ul class="chips"><li>React</li><li>FastAPI</li><li>Jetpack Compose</li><li>SQLite</li><li>Docker</li><li>pytest</li></ul>
+    </div>
+  </div>
 </section>
