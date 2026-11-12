@@ -104,3 +104,8 @@
   title: Music guess game
   text: A name-that-song game for my own music library. It plays a short snippet, you search for the song, and longer clips unlock as the round goes on. React frontend, with an Express backend that scans the library and streams the audio.
   stack: [JavaScript, React, Express]
+
+- slug: music-gen
+  title: Music generator (in progress)
+  text: "Work in progress: a transformer that generates instrumental music from scratch. It predicts compressed audio codes from a frozen EnCodec codec (4 codebooks, 50 per second, 32 kHz), trained on about 186 hours of audio from my own library. I'm currently comparing 20M to 52M parameter models; the best so far keeps its level when continuing a prompt, but unprompted samples still sometimes drift quiet."
+  stack: [Python, PyTorch, EnCodec]
