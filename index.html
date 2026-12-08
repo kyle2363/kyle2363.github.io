@@ -108,6 +108,7 @@ description: Kyle Huang is a computer science student at Brown University. Proje
         <h4>{{ project.title }}</h4>
         <p>{{ project.text }}</p>
         <ul class="chips">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
+        {% if project.links %}<p class="actions">{% for link in project.links %}<a class="btn" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>{% endif %}
       </div>
       {% endunless %}{% endfor %}
     </div>

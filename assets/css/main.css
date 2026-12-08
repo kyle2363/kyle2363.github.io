@@ -466,6 +466,10 @@ a.card:hover {
   margin-top: 1rem;
 }
 
+.card .actions {
+  margin-top: 1.1rem;
+}
+
 .card-lang {
   float: right;
   margin-left: 0.75rem;

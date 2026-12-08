@@ -106,6 +106,9 @@
   stack: [JavaScript, React, Express]
 
 - slug: music-gen
-  title: Music generator (in progress)
-  text: "Work in progress: a transformer that generates instrumental music from scratch. It predicts compressed audio codes from a frozen EnCodec codec (4 codebooks, 50 per second, 32 kHz), trained on about 186 hours of audio from my own library. I'm currently comparing 20M to 52M parameter models; the best so far keeps its level when continuing a prompt, but unprompted samples still sometimes drift quiet."
-  stack: [Python, PyTorch, EnCodec]
+  title: Ambient music generator
+  text: "Two models trained from scratch on top of frozen audio codecs: an autoregressive transformer over EnCodec tokens, and a rectified-flow transformer over Stable Audio Open VAE latents that generates up to a minute of stereo audio. Trained on 506 hours of audio from my own library, split by song family so remixes and slowed versions can't leak into validation, with the larger runs (up to 383M parameters) on Brown's Oscar GPU cluster. Drones came out most convincing; rhythm and long-range structure mostly didn't."
+  stack: [Python, PyTorch, EnCodec, Stable Audio VAE]
+  links:
+    - label: Code
+      url: https://github.com/kyle2363/ambient-music-generation
